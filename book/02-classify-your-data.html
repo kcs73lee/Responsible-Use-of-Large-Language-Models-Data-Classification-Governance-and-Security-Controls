@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Classify your data first | Responsible Use of Large Language Models (LLM)</title>
+<link rel="stylesheet" href="assets/style.css?v=b13083d5">
+<script>(function(){var r=document.documentElement,p={};
+try{var q=new URLSearchParams(location.search);if(q.get('theme'))p.theme=q.get('theme');if(q.get('fs'))p.scale=parseFloat(q.get('fs'));}catch(e){}
+if(!p.theme&&!p.scale){try{p=JSON.parse(localStorage.getItem('book-prefs')||'{}');}catch(e){}}
+if(!p.theme&&!p.scale){var m=/book-prefs=([^;]*)/.exec(window.name);if(m){try{p=JSON.parse(m[1]);}catch(e){}}}
+if(p.theme!=='dark'&&p.theme!=='light')delete p.theme;if(!(p.scale>=0.8&&p.scale<=1.6))delete p.scale;
+window.__bookPrefs=p;
+var t=p.theme||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+r.setAttribute('data-theme',t);if(p.scale)r.style.setProperty('--scale',p.scale);})();</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to main content</a>
+<header class="topbar">
+  <button id="toggle-side" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="Contents"><span aria-hidden="true">&#9776;</span></button>
+  <a class="brand" href="index.html">Responsible Use of Large Language Models (LLM)</a>
+  <div class="searchbox" role="search">
+    <input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+    <div id="search-status" class="sr-only" role="status" aria-live="polite"></div>
+  </div>
+  <span class="tools">
+    <button id="font-down" type="button" aria-label="A-, smaller text" title="Smaller text">A-</button>
+    <button id="font-up" type="button" aria-label="A+, larger text" title="Larger text">A+</button>
+    <button id="theme" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><span aria-hidden="true">&#9680;</span></button>
+  </span>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+<ul class="toc">
+<li class=""><a href="index.html">Title page</a></li>
+<li class="chapter"><a href="01-introduction.html"><b>1</b> Introduction</a>
+</li>
+<li class="chapter active"><a href="02-classify-your-data.html" aria-current="page"><b>2</b> Classify your data first</a>
+<ul><li class="lvl2"><a href="#the-four-levels"><span class="secnum">2.1</span> The four levels</a></li><li class="lvl2"><a href="#a-quick-decision-test"><span class="secnum">2.2</span> A quick decision test</a></li><li class="lvl2"><a href="#examples"><span class="secnum">2.3</span> Examples</a></li><li class="lvl2"><a href="#rules-for-mixed-data"><span class="secnum">2.4</span> Rules for mixed data</a></li><li class="lvl2"><a href="#send-less"><span class="secnum">2.5</span> Send less</a></li><li class="lvl2"><a href="#limits-of-automatic-scanning"><span class="secnum">2.6</span> Limits of automatic scanning</a></li></ul>
+</li>
+<li class="chapter"><a href="03-governance.html"><b>3</b> Governance</a>
+</li>
+<li class="chapter"><a href="04-security-controls.html"><b>4</b> Security controls</a>
+</li>
+<li class="chapter"><a href="05-examples.html"><b>5</b> Examples</a>
+</li>
+<li class="chapter"><a href="06-limitations.html"><b>6</b> Limitations</a>
+</li>
+<li class="chapter"><a href="07-reference-sheets.html"><b>7</b> Reference sheets</a>
+</li>
+<li class="chapter"><a href="08-further-reading.html"><b>8</b> Further reading</a>
+</li>
+</ul>
+</nav>
+<main class="content" id="content" tabindex="-1">
+<article>
+<h1 id="classify-your-data-first"><span class="secnum">2</span> Classify your data first</h1>
+<p>You cannot pick a safe destination until you know how sensitive the data is. Use a few levels and keep them simple, so people actually use them.</p>
+<h2 id="the-four-levels"><span class="secnum">2.1</span> The four levels<a class="anchor" href="#the-four-levels" aria-label="Link to section: The four levels">#</a></h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table with columns: Level, Meaning, Examples, May go to"><table><thead><tr><th scope="col">Level</th><th scope="col">Meaning</th><th scope="col">Examples</th><th scope="col">May go to</th></tr></thead><tbody><tr><td><span class="lvl lvl-public">PUBLIC</span></td><td>Already public or harmless</td><td>Published papers, public docs, generic questions</td><td>Any approved tool</td></tr><tr><td><span class="lvl lvl-internal">INTERNAL</span></td><td>Not secret, but not for outsiders</td><td>Meeting notes without personal data, internal process docs</td><td>Vendor API with agreement, or better</td></tr><tr><td><span class="lvl lvl-confidential">CONFIDENTIAL</span></td><td>Harm if leaked, to the business or to people</td><td>Customer emails and phones, contracts, unreleased plans, source code</td><td>Enterprise agreement, private cloud or self-hosted; redact first elsewhere</td></tr><tr><td><span class="lvl lvl-restricted">RESTRICTED</span></td><td>Serious harm or a legal duty</td><td>Health records, government IDs, card numbers, passwords, keys, legal case files</td><td>Self-hosted, or a reviewed and contracted environment only; never a consumer app</td></tr></tbody></table></div>
+<p>These are sensible defaults. Change them to match your own contracts and write the result down (<a href="03-governance.html">chapter 3</a>).</p>
+<h2 id="a-quick-decision-test"><span class="secnum">2.2</span> A quick decision test<a class="anchor" href="#a-quick-decision-test" aria-label="Link to section: A quick decision test">#</a></h2>
+<p>Ask in order and stop at the first yes.</p>
+<ol><li>Does it contain a password, key, token or private certificate? <strong><span class="lvl lvl-restricted">RESTRICTED</span>.</strong> Never paste it anywhere except a secrets tool.</li><li>Does it identify a person together with health, money or a government ID? <strong><span class="lvl lvl-restricted">RESTRICTED</span>.</strong></li><li>Is it about a person at all (name, email, phone, address)? <strong><span class="lvl lvl-confidential">CONFIDENTIAL</span>.</strong></li><li>Is it business information not meant to be public? <strong><span class="lvl lvl-internal">INTERNAL</span> or <span class="lvl lvl-confidential">CONFIDENTIAL</span>.</strong></li><li>Otherwise <strong><span class="lvl lvl-public">PUBLIC</span>.</strong></li></ol>
+<p>When two answers fit, take the stricter one. When you are unsure, assume the higher level and ask the data owner.</p>
+<h2 id="examples"><span class="secnum">2.3</span> Examples<a class="anchor" href="#examples" aria-label="Link to section: Examples">#</a></h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table with columns: Text, Level, Why"><table><thead><tr><th scope="col">Text</th><th scope="col">Level</th><th scope="col">Why</th></tr></thead><tbody><tr><td>"Explain gradient boosting"</td><td><span class="lvl lvl-public">PUBLIC</span></td><td>No data</td></tr><tr><td>"Notes from our team's sprint planning"</td><td><span class="lvl lvl-internal">INTERNAL</span></td><td>Not personal, not public</td></tr><tr><td>"Reply to this.person@example.com about invoice 4471"</td><td><span class="lvl lvl-confidential">CONFIDENTIAL</span></td><td>Personal contact plus business detail</td></tr><tr><td>"Patient MRN A1234567, DOB 04/12/1980"</td><td><span class="lvl lvl-restricted">RESTRICTED</span></td><td>Health identifiers</td></tr><tr><td>"Fix this: <code>api_key='sk-...'</code>"</td><td><span class="lvl lvl-restricted">RESTRICTED</span></td><td>Live secret</td></tr></tbody></table></div>
+<h2 id="rules-for-mixed-data"><span class="secnum">2.4</span> Rules for mixed data<a class="anchor" href="#rules-for-mixed-data" aria-label="Link to section: Rules for mixed data">#</a></h2>
+<ol><li><strong>The highest level wins.</strong> One restricted item makes the whole prompt restricted.</li><li><strong>Outputs inherit the level of their inputs.</strong> A summary of confidential notes is confidential, and models can echo input back.</li><li><strong>Combinations can rise in level.</strong> A first name alone is harmless. A first name, a small town and a rare condition can identify one person.</li></ol>
+<p>The <strong>data owner</strong> sets the level for each kind of data, once, in writing, so users do not re-decide every time. A short table ("support tickets are <span class="lvl lvl-confidential">CONFIDENTIAL</span>, patient notes are <span class="lvl lvl-restricted">RESTRICTED</span>") removes most daily guesswork.</p>
+<h2 id="send-less"><span class="secnum">2.5</span> Send less<a class="anchor" href="#send-less" aria-label="Link to section: Send less">#</a></h2>
+<p>After you classify, condense the data. The model only needs what the task needs.</p>
+<ul><li>Replace identifiers with placeholders or random codes.</li><li>Send a sample or a schema instead of the full table.</li><li>Aggregate: counts and averages instead of rows.</li><li>Cut dates to month or year when day-level detail is not needed.</li><li>Remove free-text notes, which are where names and surprises hide.</li></ul>
+<p>Example: instead of 5,000 claim rows, send the column names and five simulated rows and ask for the SQL. You then run the SQL yourself on the real data.</p>
+<p><strong>Removing names alone is not de-identification.</strong> Rare combinations (small town, rare condition, age) can re-identify a person. For health data, follow your formal de-identification process, not a quick edit.</p>
+<h2 id="limits-of-automatic-scanning"><span class="secnum">2.6</span> Limits of automatic scanning<a class="anchor" href="#limits-of-automatic-scanning" aria-label="Link to section: Limits of automatic scanning">#</a></h2>
+<p>Software can scan text for patterns such as email addresses, phone numbers, card numbers and key formats. It is a useful safety net, with limits:</p>
+<ul><li><strong>It finds patterns, not meaning.</strong> "Maria Gonzalez, diabetes, lives on Elm Street" has no strong pattern, yet it is private health information. Names with no title or label are the hardest part.</li><li><strong>Formats vary</strong> by country and by how people write them, and look-alike text such as order numbers can be flagged by mistake.</li></ul>
+<p>The practical answer is to label whole datasets by their source ("patient data is always <span class="lvl lvl-restricted">RESTRICTED</span>") and use scanning as a second line of defense, never the only one.</p>
+</article>
+<nav class="pager" aria-label="Chapter navigation"><a class="prev" href="01-introduction.html">&larr; Introduction</a><a class="next" href="03-governance.html">Governance &rarr;</a></nav>
+</main>
+</div>
+<footer class="foot">General guidance only. For more resources on using LLMs (AI) responsibly, see the <a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener">NIST AI Risk Management Framework</a> and the <a href="https://genai.owasp.org/llm-top-10/" rel="noopener">OWASP Top 10 for LLM Applications</a>.</footer>
+<script src="assets/search_index.js?v=b13083d5"></script>
+<script src="assets/book.js?v=b13083d5"></script>
+</body>
+</html>

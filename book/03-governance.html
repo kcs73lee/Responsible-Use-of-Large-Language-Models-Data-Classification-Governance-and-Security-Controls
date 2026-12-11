@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Governance: rules, owners and evidence | Responsible Use of Large Language Models (LLM)</title>
+<link rel="stylesheet" href="assets/style.css?v=b13083d5">
+<script>(function(){var r=document.documentElement,p={};
+try{var q=new URLSearchParams(location.search);if(q.get('theme'))p.theme=q.get('theme');if(q.get('fs'))p.scale=parseFloat(q.get('fs'));}catch(e){}
+if(!p.theme&&!p.scale){try{p=JSON.parse(localStorage.getItem('book-prefs')||'{}');}catch(e){}}
+if(!p.theme&&!p.scale){var m=/book-prefs=([^;]*)/.exec(window.name);if(m){try{p=JSON.parse(m[1]);}catch(e){}}}
+if(p.theme!=='dark'&&p.theme!=='light')delete p.theme;if(!(p.scale>=0.8&&p.scale<=1.6))delete p.scale;
+window.__bookPrefs=p;
+var t=p.theme||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+r.setAttribute('data-theme',t);if(p.scale)r.style.setProperty('--scale',p.scale);})();</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to main content</a>
+<header class="topbar">
+  <button id="toggle-side" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="Contents"><span aria-hidden="true">&#9776;</span></button>
+  <a class="brand" href="index.html">Responsible Use of Large Language Models (LLM)</a>
+  <div class="searchbox" role="search">
+    <input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+    <div id="search-status" class="sr-only" role="status" aria-live="polite"></div>
+  </div>
+  <span class="tools">
+    <button id="font-down" type="button" aria-label="A-, smaller text" title="Smaller text">A-</button>
+    <button id="font-up" type="button" aria-label="A+, larger text" title="Larger text">A+</button>
+    <button id="theme" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><span aria-hidden="true">&#9680;</span></button>
+  </span>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+<ul class="toc">
+<li class=""><a href="index.html">Title page</a></li>
+<li class="chapter"><a href="01-introduction.html"><b>1</b> Introduction</a>
+</li>
+<li class="chapter"><a href="02-classify-your-data.html"><b>2</b> Classify your data first</a>
+</li>
+<li class="chapter active"><a href="03-governance.html" aria-current="page"><b>3</b> Governance</a>
+<ul><li class="lvl2"><a href="#who-does-what"><span class="secnum">3.1</span> Who does what</a></li><li class="lvl2"><a href="#the-seven-policy-rules"><span class="secnum">3.2</span> The seven policy rules</a></li><li class="lvl2"><a href="#vendor-review-checklist"><span class="secnum">3.3</span> Vendor review checklist</a></li><li class="lvl2"><a href="#records-to-keep"><span class="secnum">3.4</span> Records to keep</a></li><li class="lvl2"><a href="#approving-a-new-use-case"><span class="secnum">3.5</span> Approving a new use case</a></li><li class="lvl2"><a href="#retention-training-and-culture"><span class="secnum">3.6</span> Retention, training and culture</a></li><li class="lvl2"><a href="#regulation-map"><span class="secnum">3.7</span> Regulation map</a></li></ul>
+</li>
+<li class="chapter"><a href="04-security-controls.html"><b>4</b> Security controls</a>
+</li>
+<li class="chapter"><a href="05-examples.html"><b>5</b> Examples</a>
+</li>
+<li class="chapter"><a href="06-limitations.html"><b>6</b> Limitations</a>
+</li>
+<li class="chapter"><a href="07-reference-sheets.html"><b>7</b> Reference sheets</a>
+</li>
+<li class="chapter"><a href="08-further-reading.html"><b>8</b> Further reading</a>
+</li>
+</ul>
+</nav>
+<main class="content" id="content" tabindex="-1">
+<article>
+<h1 id="governance-rules-owners-and-evidence"><span class="secnum">3</span> Governance: rules, owners and evidence</h1>
+<p>Governance means three things: written rules, named owners, and evidence that the rules are followed. A small team can do this in a few pages.</p>
+<h2 id="who-does-what"><span class="secnum">3.1</span> Who does what<a class="anchor" href="#who-does-what" aria-label="Link to section: Who does what">#</a></h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table with columns: Role, Duty"><table><thead><tr><th scope="col">Role</th><th scope="col">Duty</th></tr></thead><tbody><tr><td>Data owner</td><td>Labels data with a level (<a href="02-classify-your-data.html">chapter 2</a>) and approves what may go to which tool</td></tr><tr><td>Security lead</td><td>Reviews vendors, sets technical controls, handles incidents</td></tr><tr><td>Privacy or legal lead</td><td>Checks contracts, consent, regulations and data transfer rules</td></tr><tr><td>Tool owner</td><td>Runs one approved tool: access, settings, cost, logs</td></tr><tr><td>Every user</td><td>Follows the policy, reports mistakes quickly and without blame</td></tr></tbody></table></div>
+<p>One person can hold several roles in a small group. What matters is that each duty has a name beside it.</p>
+<h2 id="the-seven-policy-rules"><span class="secnum">3.2</span> The seven policy rules<a class="anchor" href="#the-seven-policy-rules" aria-label="Link to section: The seven policy rules">#</a></h2>
+<p>Copy these and edit them to fit your organization.</p>
+<ol><li>Only approved tools may be used with work data. A tool is approved per data level.</li><li>Personal accounts and consumer chat apps: <span class="lvl lvl-public">PUBLIC</span> data only.</li><li>No secrets (keys, passwords, tokens) in any prompt, ever. Use a secrets manager.</li><li>Personal and health data: minimum necessary, redacted or de-identified, approved destination only.</li><li>Every LLM-assisted decision about a person, money, health or safety has a human reviewer who can override it.</li><li>Requests through company systems are logged (who, when, where, data level, decision) without storing the prompt text.</li><li>Suspected leaks are reported within 24 hours.</li></ol>
+<h2 id="vendor-review-checklist"><span class="secnum">3.3</span> Vendor review checklist<a class="anchor" href="#vendor-review-checklist" aria-label="Link to section: Vendor review checklist">#</a></h2>
+<p>Before approving any provider, ask in writing and keep the answers.</p>
+<ul class="checklist"><li class="check"><span class="box" aria-hidden="true"></span><span>Is customer data used to train models? Can that be switched off by contract, not just by a setting?</span></li><li class="check"><span class="box" aria-hidden="true"></span><span>How long are prompts and outputs retained, and who at the vendor can read them? Is zero or short retention available?</span></li><li class="check"><span class="box" aria-hidden="true"></span><span>Where is data processed and stored, and which sub-processors are used? Can we pin a region?</span></li><li class="check"><span class="box" aria-hidden="true"></span><span>Is there a signed data processing agreement? For US health data, a business associate agreement (BAA) where required.</span></li><li class="check"><span class="box" aria-hidden="true"></span><span>Which security attestations exist (for example SOC 2 Type II, ISO 27001)? Ask for the report, not just the logo.</span></li><li class="check"><span class="box" aria-hidden="true"></span><span>Is data encrypted in transit and at rest, with customer-managed keys available?</span></li><li class="check"><span class="box" aria-hidden="true"></span><span>Are single sign-on, role-based access and audit logs available to us?</span></li><li class="check"><span class="box" aria-hidden="true"></span><span>What is the breach notification time and process?</span></li><li class="check"><span class="box" aria-hidden="true"></span><span>How do we delete our data, how is deletion confirmed, and what happens if the vendor is acquired or ends service?</span></li></ul>
+<h2 id="records-to-keep"><span class="secnum">3.4</span> Records to keep<a class="anchor" href="#records-to-keep" aria-label="Link to section: Records to keep">#</a></h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table with columns: Record, Why"><table><thead><tr><th scope="col">Record</th><th scope="col">Why</th></tr></thead><tbody><tr><td>Approved tools list with data level per tool</td><td>Shows what is allowed</td></tr><tr><td>Vendor review answers and contracts</td><td>Shows due diligence</td></tr><tr><td>Request log (metadata only)</td><td>Shows the rules were followed</td></tr><tr><td>Incident log with fixes</td><td>Shows you learn from mistakes</td></tr><tr><td>Training record</td><td>Shows people were told the rules</td></tr><tr><td>Use-case register: purpose, data, owner, risk</td><td>Shows what the models are used for</td></tr></tbody></table></div>
+<p>A request log should hold the time, user, destination, data level, decision (allowed, redacted, blocked), counts of what was found, and a short one-way hash of the prompt so a log line can be matched to a complaint. It should <strong>not</strong> hold the prompt itself. A log full of prompts is a second copy of everything people were trying to protect.</p>
+<h2 id="approving-a-new-use-case"><span class="secnum">3.5</span> Approving a new use case<a class="anchor" href="#approving-a-new-use-case" aria-label="Link to section: Approving a new use case">#</a></h2>
+<p>Use one page per use case.</p>
+<ol><li>What is the task and who benefits?</li><li>What data goes in, at what level, and can we shrink it?</li><li>Which destination, and is it approved for that level?</li><li>What can go wrong (wrong answer, leak, injection), and how bad is it?</li><li>Who reviews outputs, and what is the fallback if the model is down or wrong?</li><li>Who is the owner, and when is the next review? Re-approve at least yearly.</li></ol>
+<p><strong>Worked example.</strong> Use case: "Summarize patient feedback comments for the quality team."</p>
+<ul><li><strong>Data:</strong> free-text comments that may contain names and conditions. <span class="lvl lvl-restricted">RESTRICTED</span>.</li><li><strong>Options:</strong> a self-hosted model, or a vendor under a BAA after review. Consumer chat is not allowed.</li><li><strong>Minimization:</strong> strip names and contact details first, drop comments under five words, keep only the theme output.</li><li><strong>Risk:</strong> the summary invents a complaint. <strong>Control:</strong> a reviewer checks 20 comments against the summary each month.</li><li><strong>Decision:</strong> approved for self-hosted only, owner named, review in 12 months.</li></ul>
+<h2 id="retention-training-and-culture"><span class="secnum">3.6</span> Retention, training and culture<a class="anchor" href="#retention-training-and-culture" aria-label="Link to section: Retention, training and culture">#</a></h2>
+<ul><li>Decide how long chat history, logs and cached outputs live. Shorter is safer, and outputs take the level of their inputs.</li><li>Test deletion: get the vendor's confirmation in writing and check your own copies too.</li><li>Rules fail when people do not know them or fear reporting. Brief every user with real examples, repeat it yearly, and make it easy to ask "is this allowed?". A team that reports a mistake in an hour is safer than one that hides it for a month.</li></ul>
+<h2 id="regulation-map"><span class="secnum">3.7</span> Regulation map<a class="anchor" href="#regulation-map" aria-label="Link to section: Regulation map">#</a></h2>
+<p>Orientation only. Ask counsel, because rules and enforcement change.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table with columns: Topic, Where it bites"><table><thead><tr><th scope="col">Topic</th><th scope="col">Where it bites</th></tr></thead><tbody><tr><td>Health data (US HIPAA)</td><td>A vendor handling patient data typically needs a BAA, and you need the minimum necessary</td></tr><tr><td>EU or UK personal data (GDPR)</td><td>Lawful basis, transfer rules, data subject rights, impact assessment for risky uses</td></tr><tr><td>California and other US state privacy laws</td><td>Notice, opt-out and deletion rights</td></tr><tr><td>Payment cards (PCI DSS)</td><td>Card numbers should not enter general tools</td></tr><tr><td>EU AI Act</td><td>Risk-based duties for some AI uses, depending on the use case</td></tr><tr><td>Contracts and NDAs</td><td>Customer or partner terms may forbid sharing with third-party processors</td></tr></tbody></table></div>
+</article>
+<nav class="pager" aria-label="Chapter navigation"><a class="prev" href="02-classify-your-data.html">&larr; Classify your data first</a><a class="next" href="04-security-controls.html">Security controls &rarr;</a></nav>
+</main>
+</div>
+<footer class="foot">General guidance only. For more resources on using LLMs (AI) responsibly, see the <a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener">NIST AI Risk Management Framework</a> and the <a href="https://genai.owasp.org/llm-top-10/" rel="noopener">OWASP Top 10 for LLM Applications</a>.</footer>
+<script src="assets/search_index.js?v=b13083d5"></script>
+<script src="assets/book.js?v=b13083d5"></script>
+</body>
+</html>

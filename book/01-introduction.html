@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Introduction: why responsible use of Large Language Models (LLM) matters | Responsible Use of Large Language Models (LLM)</title>
+<link rel="stylesheet" href="assets/style.css?v=b13083d5">
+<script>(function(){var r=document.documentElement,p={};
+try{var q=new URLSearchParams(location.search);if(q.get('theme'))p.theme=q.get('theme');if(q.get('fs'))p.scale=parseFloat(q.get('fs'));}catch(e){}
+if(!p.theme&&!p.scale){try{p=JSON.parse(localStorage.getItem('book-prefs')||'{}');}catch(e){}}
+if(!p.theme&&!p.scale){var m=/book-prefs=([^;]*)/.exec(window.name);if(m){try{p=JSON.parse(m[1]);}catch(e){}}}
+if(p.theme!=='dark'&&p.theme!=='light')delete p.theme;if(!(p.scale>=0.8&&p.scale<=1.6))delete p.scale;
+window.__bookPrefs=p;
+var t=p.theme||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+r.setAttribute('data-theme',t);if(p.scale)r.style.setProperty('--scale',p.scale);})();</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to main content</a>
+<header class="topbar">
+  <button id="toggle-side" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="Contents"><span aria-hidden="true">&#9776;</span></button>
+  <a class="brand" href="index.html">Responsible Use of Large Language Models (LLM)</a>
+  <div class="searchbox" role="search">
+    <input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+    <div id="search-status" class="sr-only" role="status" aria-live="polite"></div>
+  </div>
+  <span class="tools">
+    <button id="font-down" type="button" aria-label="A-, smaller text" title="Smaller text">A-</button>
+    <button id="font-up" type="button" aria-label="A+, larger text" title="Larger text">A+</button>
+    <button id="theme" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><span aria-hidden="true">&#9680;</span></button>
+  </span>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+<ul class="toc">
+<li class=""><a href="index.html">Title page</a></li>
+<li class="chapter active"><a href="01-introduction.html" aria-current="page"><b>1</b> Introduction</a>
+<ul><li class="lvl2"><a href="#about-this-guide"><span class="secnum">1.1</span> About this guide</a></li><li class="lvl2"><a href="#why-it-matters"><span class="secnum">1.2</span> Why it matters</a></li><li class="lvl2"><a href="#what-happens-when-you-send-a-prompt"><span class="secnum">1.3</span> What happens when you send a prompt</a></li><li class="lvl2"><a href="#four-ways-to-run-a-model"><span class="secnum">1.4</span> Four ways to run a model</a></li><li class="lvl2"><a href="#five-rules-that-cover-most-of-the-risk"><span class="secnum">1.5</span> Five rules that cover most of the risk</a></li><li class="lvl2"><a href="#how-to-use-this-guide"><span class="secnum">1.6</span> How to use this guide</a></li><li class="lvl2"><a href="#key-terms"><span class="secnum">1.7</span> Key terms</a></li></ul>
+</li>
+<li class="chapter"><a href="02-classify-your-data.html"><b>2</b> Classify your data first</a>
+</li>
+<li class="chapter"><a href="03-governance.html"><b>3</b> Governance</a>
+</li>
+<li class="chapter"><a href="04-security-controls.html"><b>4</b> Security controls</a>
+</li>
+<li class="chapter"><a href="05-examples.html"><b>5</b> Examples</a>
+</li>
+<li class="chapter"><a href="06-limitations.html"><b>6</b> Limitations</a>
+</li>
+<li class="chapter"><a href="07-reference-sheets.html"><b>7</b> Reference sheets</a>
+</li>
+<li class="chapter"><a href="08-further-reading.html"><b>8</b> Further reading</a>
+</li>
+</ul>
+</nav>
+<main class="content" id="content" tabindex="-1">
+<article>
+<h1 id="introduction-why-responsible-use-of-large-language-models-llm-matters"><span class="secnum">1</span> Introduction: why responsible use of Large Language Models (LLM) matters</h1>
+<p>This chapter explains why using LLMs responsibly matters, what happens to your text when you send it to one, and the five rules that cover most of the risk. It also points each kind of reader to the chapters that matter most for their role.</p>
+<h2 id="about-this-guide"><span class="secnum">1.1</span> About this guide<a class="anchor" href="#about-this-guide" aria-label="Link to section: About this guide">#</a></h2>
+<p>Large Language Models (LLM) are now part of daily work. People use them to draft emails, explain code, summarize documents and answer questions. They are useful, and they are easy to use without thinking about where the words go.</p>
+<p>This guide helps you use LLMs responsibly: getting their benefits while keeping control of your data, your decisions and your accountability. It is written for people who are new to using LLMs, and also for everyday users, team leads and managers, privacy and security leads, small business owners, clinicians, researchers and the developers who build tools on top of models. No technical background is needed.</p>
+<p>It is general guidance, not legal advice. Vendor terms, laws and models change, so confirm anything important against your current contract and with your own advisers.</p>
+<h2 id="why-it-matters"><span class="secnum">1.2</span> Why it matters<a class="anchor" href="#why-it-matters" aria-label="Link to section: Why it matters">#</a></h2>
+<ul><li><strong>A prompt is a data transfer.</strong> The text you type goes to a company's servers. Depending on your plan and contract, the company may store it, review it or use it to improve its products. If you would not email the content to an outside company, do not paste it into an LLM until you have checked the terms.</li><li><strong>Mistakes are hard to spot.</strong> Pasting takes seconds and leaves no obvious trace. Without written rules, everyone guesses what is safe, and the guesses differ.</li><li><strong>Confidently incorrect.</strong> Models can invent facts, citations and numbers in confident prose. A person must check output that affects people.</li><li><strong>Models can be steered.</strong> A model cannot reliably tell your instructions from instructions hidden in a document or web page it reads. This is called prompt injection. When the model also has tools such as email, files or code, a tricked model can take real actions.</li><li><strong>Duties follow the data.</strong> Health, personal, payment and customer data carry legal and contract duties whatever tool you use. Trust is slow to rebuild once lost.</li></ul>
+<p>Public reporting describes the same patterns again and again: staff pasting source code or meeting notes into public chatbots, regulators questioning how personal data was handled, and professionals filing AI-written documents with citations that did not exist. This guide does not re-check specific cases, so look up primary sources before quoting one. The failures are ordinary, they come from convenience, and simple rules prevent most of them.</p>
+<h2 id="what-happens-when-you-send-a-prompt"><span class="secnum">1.3</span> What happens when you send a prompt<a class="anchor" href="#what-happens-when-you-send-a-prompt" aria-label="Link to section: What happens when you send a prompt">#</a></h2>
+<ol><li>Your text leaves your device and travels to the provider's servers.</li><li>The model reads it and writes an answer.</li><li>The provider may keep the text for some time (logs, abuse checks, support, sometimes training), depending on your plan and contract.</li><li>Your own tools may keep copies too: chat history, browser extensions, app logs, screenshots, caches.</li></ol>
+<h2 id="four-ways-to-run-a-model"><span class="secnum">1.4</span> Four ways to run a model<a class="anchor" href="#four-ways-to-run-a-model" aria-label="Link to section: Four ways to run a model">#</a></h2>
+<p>From least to most control:</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table with columns: Option, Example, Where data goes, Main risk, Typical fit"><table><thead><tr><th scope="col">Option</th><th scope="col">Example</th><th scope="col">Where data goes</th><th scope="col">Main risk</th><th scope="col">Typical fit</th></tr></thead><tbody><tr><td>Consumer chat app</td><td>Free or personal plan of any chatbot</td><td>Provider, often under consumer terms that may allow review or training</td><td>Leakage, no contract</td><td>Public information only</td></tr><tr><td>Vendor API with agreement</td><td>A model API under a business agreement</td><td>Provider, under a data processing agreement</td><td>Retention window, vendor breach</td><td>Internal, some confidential</td></tr><tr><td>Cloud-hosted under your account</td><td>Models served through your own cloud tenant</td><td>Your cloud account, region and access controls</td><td>Misconfiguration</td><td>Confidential, regulated with review</td></tr><tr><td>Self-hosted open-weight model</td><td>A model you download and run on your own hardware</td><td>Never leaves your network</td><td>Your team must patch, secure and monitor it</td><td>Restricted data</td></tr></tbody></table></div>
+<p>Open-weight does not mean automatically safe. It means you hold the data, so you also hold all of the security work.</p>
+<h2 id="five-rules-that-cover-most-of-the-risk"><span class="secnum">1.5</span> Five rules that cover most of the risk<a class="anchor" href="#five-rules-that-cover-most-of-the-risk" aria-label="Link to section: Five rules that cover most of the risk">#</a></h2>
+<ol><li><strong>Classify the data first</strong> (<a href="02-classify-your-data.html">chapter 2</a>), then choose the destination.</li><li><strong>Send the minimum.</strong> Remove names, IDs and anything the task does not need.</li><li><strong>Use approved, contracted tools.</strong> No personal accounts for work data.</li><li><strong>Give models the least access they need.</strong> Read-only, one folder, no send-email.</li><li><strong>A human reviews</strong> anything that affects a person, money, health or safety.</li></ol>
+<h2 id="how-to-use-this-guide"><span class="secnum">1.6</span> How to use this guide<a class="anchor" href="#how-to-use-this-guide" aria-label="Link to section: How to use this guide">#</a></h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table with columns: If you are..., Read"><table><thead><tr><th scope="col">If you are...</th><th scope="col">Read</th></tr></thead><tbody><tr><td>New to LLMs, or anyone who uses one at work</td><td>This chapter, then the reference sheets (<a href="07-reference-sheets.html">chapter 7</a>)</td></tr><tr><td>A manager or team lead</td><td>Chapters 2, 3 and 7</td></tr><tr><td>A privacy, legal or security lead</td><td>Chapters 2, 3 and 4</td></tr><tr><td>A developer building a tool or agent</td><td>Chapters 4, 5 and 6</td></tr><tr><td>Working in health, finance or law</td><td>All chapters, and ask your compliance team before using any model with client or patient data</td></tr></tbody></table></div>
+<h2 id="key-terms"><span class="secnum">1.7</span> Key terms<a class="anchor" href="#key-terms" aria-label="Link to section: Key terms">#</a></h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table with columns: Term, Plain meaning"><table><thead><tr><th scope="col">Term</th><th scope="col">Plain meaning</th></tr></thead><tbody><tr><td>Prompt</td><td>The text you send to the model, including pasted files</td></tr><tr><td>Provider or vendor</td><td>The company that runs the model</td></tr><tr><td>API</td><td>A way for software, not a person, to send prompts to a model</td></tr><tr><td>Open-weight model</td><td>A model whose files you can download and run yourself</td></tr><tr><td>Retention</td><td>How long the provider or your tools keep your text</td></tr><tr><td>Training</td><td>Using stored text to improve a model. Whether this happens depends on plan and contract</td></tr><tr><td>Personal data</td><td>Information that identifies a person, such as a name with an email or ID. Health information that identifies a person is the most sensitive kind</td></tr><tr><td>De-identification</td><td>A formal process that removes the ability to link data back to a person. Deleting names alone is not enough</td></tr><tr><td>Redaction</td><td>Replacing sensitive parts of a text with placeholders before sending</td></tr><tr><td>Prompt injection</td><td>Hidden instructions in data that try to steer the model</td></tr><tr><td>Agent</td><td>A model that can use tools, such as search, files, email or code, to take actions</td></tr><tr><td>Human in the loop</td><td>A person who reviews and can override the model's output before it has an effect</td></tr></tbody></table></div>
+</article>
+<nav class="pager" aria-label="Chapter navigation"><a class="prev" href="index.html">&larr; Title page</a><a class="next" href="02-classify-your-data.html">Classify your data first &rarr;</a></nav>
+</main>
+</div>
+<footer class="foot">General guidance only. For more resources on using LLMs (AI) responsibly, see the <a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener">NIST AI Risk Management Framework</a> and the <a href="https://genai.owasp.org/llm-top-10/" rel="noopener">OWASP Top 10 for LLM Applications</a>.</footer>
+<script src="assets/search_index.js?v=b13083d5"></script>
+<script src="assets/book.js?v=b13083d5"></script>
+</body>
+</html>

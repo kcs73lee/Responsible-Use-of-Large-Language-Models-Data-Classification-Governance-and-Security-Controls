@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Further reading | Responsible Use of Large Language Models (LLM)</title>
+<link rel="stylesheet" href="assets/style.css?v=b13083d5">
+<script>(function(){var r=document.documentElement,p={};
+try{var q=new URLSearchParams(location.search);if(q.get('theme'))p.theme=q.get('theme');if(q.get('fs'))p.scale=parseFloat(q.get('fs'));}catch(e){}
+if(!p.theme&&!p.scale){try{p=JSON.parse(localStorage.getItem('book-prefs')||'{}');}catch(e){}}
+if(!p.theme&&!p.scale){var m=/book-prefs=([^;]*)/.exec(window.name);if(m){try{p=JSON.parse(m[1]);}catch(e){}}}
+if(p.theme!=='dark'&&p.theme!=='light')delete p.theme;if(!(p.scale>=0.8&&p.scale<=1.6))delete p.scale;
+window.__bookPrefs=p;
+var t=p.theme||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+r.setAttribute('data-theme',t);if(p.scale)r.style.setProperty('--scale',p.scale);})();</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to main content</a>
+<header class="topbar">
+  <button id="toggle-side" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="Contents"><span aria-hidden="true">&#9776;</span></button>
+  <a class="brand" href="index.html">Responsible Use of Large Language Models (LLM)</a>
+  <div class="searchbox" role="search">
+    <input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+    <div id="search-status" class="sr-only" role="status" aria-live="polite"></div>
+  </div>
+  <span class="tools">
+    <button id="font-down" type="button" aria-label="A-, smaller text" title="Smaller text">A-</button>
+    <button id="font-up" type="button" aria-label="A+, larger text" title="Larger text">A+</button>
+    <button id="theme" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><span aria-hidden="true">&#9680;</span></button>
+  </span>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+<ul class="toc">
+<li class=""><a href="index.html">Title page</a></li>
+<li class="chapter"><a href="01-introduction.html"><b>1</b> Introduction</a>
+</li>
+<li class="chapter"><a href="02-classify-your-data.html"><b>2</b> Classify your data first</a>
+</li>
+<li class="chapter"><a href="03-governance.html"><b>3</b> Governance</a>
+</li>
+<li class="chapter"><a href="04-security-controls.html"><b>4</b> Security controls</a>
+</li>
+<li class="chapter"><a href="05-examples.html"><b>5</b> Examples</a>
+</li>
+<li class="chapter"><a href="06-limitations.html"><b>6</b> Limitations</a>
+</li>
+<li class="chapter"><a href="07-reference-sheets.html"><b>7</b> Reference sheets</a>
+</li>
+<li class="chapter active"><a href="08-further-reading.html" aria-current="page"><b>8</b> Further reading</a>
+<ul></ul>
+</li>
+</ul>
+</nav>
+<main class="content" id="content" tabindex="-1">
+<article>
+<h1 id="further-reading"><span class="secnum">8</span> Further reading</h1>
+<p>This guide names standards and frameworks for orientation. It does not quote them, so search for the current version of each and read the primary text.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table with columns: Resource, What it is useful for"><table><thead><tr><th scope="col">Resource</th><th scope="col">What it is useful for</th></tr></thead><tbody><tr><td>OWASP Top 10 for Large Language Model Applications</td><td>The most common application risks, including prompt injection and sensitive data disclosure</td></tr><tr><td>NIST AI Risk Management Framework</td><td>A structure (Govern, Map, Measure, Manage) for managing AI risk in an organization</td></tr><tr><td>ISO/IEC 42001</td><td>A management system standard for organizations that build or use AI</td></tr><tr><td>ISO/IEC 27001</td><td>A management system standard for information security, often asked for in vendor reviews</td></tr><tr><td>SOC 2 reports</td><td>An independent report on a vendor's security controls. Ask for the report itself</td></tr><tr><td>Your regulator's guidance</td><td>For example health privacy, data protection and payment card authorities. Rules differ by place</td></tr><tr><td>Your vendor's current terms and data processing agreement</td><td>The actual commitments about retention, training and region. Read these before approving a tool</td></tr></tbody></table></div>
+<p>Treat any summary of a law or contract, including the ones in this guide, as a starting point for a conversation with the people responsible for it.</p>
+</article>
+<nav class="pager" aria-label="Chapter navigation"><a class="prev" href="07-reference-sheets.html">&larr; Reference sheets</a></nav>
+</main>
+</div>
+<footer class="foot">General guidance only. For more resources on using LLMs (AI) responsibly, see the <a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener">NIST AI Risk Management Framework</a> and the <a href="https://genai.owasp.org/llm-top-10/" rel="noopener">OWASP Top 10 for LLM Applications</a>.</footer>
+<script src="assets/search_index.js?v=b13083d5"></script>
+<script src="assets/book.js?v=b13083d5"></script>
+</body>
+</html>

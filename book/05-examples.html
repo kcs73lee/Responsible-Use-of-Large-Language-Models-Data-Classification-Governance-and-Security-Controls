@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Examples | Responsible Use of Large Language Models (LLM)</title>
+<link rel="stylesheet" href="assets/style.css?v=b13083d5">
+<script>(function(){var r=document.documentElement,p={};
+try{var q=new URLSearchParams(location.search);if(q.get('theme'))p.theme=q.get('theme');if(q.get('fs'))p.scale=parseFloat(q.get('fs'));}catch(e){}
+if(!p.theme&&!p.scale){try{p=JSON.parse(localStorage.getItem('book-prefs')||'{}');}catch(e){}}
+if(!p.theme&&!p.scale){var m=/book-prefs=([^;]*)/.exec(window.name);if(m){try{p=JSON.parse(m[1]);}catch(e){}}}
+if(p.theme!=='dark'&&p.theme!=='light')delete p.theme;if(!(p.scale>=0.8&&p.scale<=1.6))delete p.scale;
+window.__bookPrefs=p;
+var t=p.theme||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+r.setAttribute('data-theme',t);if(p.scale)r.style.setProperty('--scale',p.scale);})();</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to main content</a>
+<header class="topbar">
+  <button id="toggle-side" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="Contents"><span aria-hidden="true">&#9776;</span></button>
+  <a class="brand" href="index.html">Responsible Use of Large Language Models (LLM)</a>
+  <div class="searchbox" role="search">
+    <input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+    <div id="search-status" class="sr-only" role="status" aria-live="polite"></div>
+  </div>
+  <span class="tools">
+    <button id="font-down" type="button" aria-label="A-, smaller text" title="Smaller text">A-</button>
+    <button id="font-up" type="button" aria-label="A+, larger text" title="Larger text">A+</button>
+    <button id="theme" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><span aria-hidden="true">&#9680;</span></button>
+  </span>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+<ul class="toc">
+<li class=""><a href="index.html">Title page</a></li>
+<li class="chapter"><a href="01-introduction.html"><b>1</b> Introduction</a>
+</li>
+<li class="chapter"><a href="02-classify-your-data.html"><b>2</b> Classify your data first</a>
+</li>
+<li class="chapter"><a href="03-governance.html"><b>3</b> Governance</a>
+</li>
+<li class="chapter"><a href="04-security-controls.html"><b>4</b> Security controls</a>
+</li>
+<li class="chapter active"><a href="05-examples.html" aria-current="page"><b>5</b> Examples</a>
+<ul><li class="lvl2"><a href="#avoid-good-and-better"><span class="secnum">5.1</span> Avoid, good and better</a></li><li class="lvl2"><a href="#three-scenarios"><span class="secnum">5.2</span> Three scenarios</a></li><li class="lvl2"><a href="#practice-classify-these"><span class="secnum">5.3</span> Practice: classify these</a></li></ul>
+</li>
+<li class="chapter"><a href="06-limitations.html"><b>6</b> Limitations</a>
+</li>
+<li class="chapter"><a href="07-reference-sheets.html"><b>7</b> Reference sheets</a>
+</li>
+<li class="chapter"><a href="08-further-reading.html"><b>8</b> Further reading</a>
+</li>
+</ul>
+</nav>
+<main class="content" id="content" tabindex="-1">
+<article>
+<h1 id="examples"><span class="secnum">5</span> Examples</h1>
+<p>This chapter shows how to handle common tasks with an LLM in a safer way. In the table, each row compares an approach to avoid, a good approach and a better one. The pattern is the same every time: send less, keep secrets and identifiers out, and use an approved destination. The scenarios and practice questions that follow let you apply the rules from chapters 2 to 4.</p>
+<h2 id="avoid-good-and-better"><span class="secnum">5.1</span> Avoid, good and better<a class="anchor" href="#avoid-good-and-better" aria-label="Link to section: Avoid, good and better">#</a></h2>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table with columns: Task, Avoid, Good, Better"><table><thead><tr><th scope="col">Task</th><th scope="col">Avoid</th><th scope="col">Good</th><th scope="col">Better</th></tr></thead><tbody><tr><td>Debug code</td><td>Paste code with <code>api_key='sk-live...'</code></td><td>Remove the key, paste the rest</td><td>Key read from an environment variable, code sent through the approved tool, key never in the file</td></tr><tr><td>Summarize a contract</td><td>Upload the whole signed contract to a free chatbot</td><td>Remove party names and prices</td><td>Use an enterprise tool or self-hosted model approved for <span class="lvl lvl-confidential">CONFIDENTIAL</span></td></tr><tr><td>Analyze claims data</td><td>Paste 500 rows with member IDs and birth dates</td><td>Paste five rows with simulated IDs</td><td>Send column names and five simulated rows, get SQL back, run the SQL yourself on the real data</td></tr><tr><td>Customer reply</td><td>Paste the ticket with name and phone</td><td>Replace them with <code>[CUSTOMER]</code> and <code>[PHONE]</code></td><td>A gateway redacts, the model drafts, real values are restored locally, and the request is logged without its text</td></tr><tr><td>Clinical note summary</td><td>Paste a note into a consumer app</td><td>Do not use an LLM for it</td><td>Self-hosted model or a vendor under a BAA, after de-identification and approval, with human review</td></tr></tbody></table></div>
+<h2 id="three-scenarios"><span class="secnum">5.2</span> Three scenarios<a class="anchor" href="#three-scenarios" aria-label="Link to section: Three scenarios">#</a></h2>
+<p><strong>A key in the code.</strong> You paste a function to ask why it fails, and it contains a live key. Treat the key as exposed the moment you pressed send: rotate it now and tell the security lead, even though nothing visible happened. Then fix the habit by reading keys from the environment and scanning code before pasting.</p>
+<p><strong>A research assistant that reads the web.</strong> An agent reads web pages and writes a briefing, and it can also send email. A page contains hidden text telling it to email your documents elsewhere. Remove the email tool from the agent that reads pages. If email is needed, a second step shows a person exactly what will be sent and waits for approval. Also limit which documents the agent can see.</p>
+<p><strong>A made-up citation.</strong> A model drafts a legal or medical paragraph with a citation that looks real and does not exist. Treat every citation, number and quote as unchecked until a person verifies it against the source, and record who checked it.</p>
+<h2 id="practice-classify-these"><span class="secnum">5.3</span> Practice: classify these<a class="anchor" href="#practice-classify-these" aria-label="Link to section: Practice: classify these">#</a></h2>
+<p>Try each before reading the answer.</p>
+<div class="table-wrap" tabindex="0" role="group" aria-label="Table with columns: #, Text, Answer"><table><thead><tr><th scope="col">#</th><th scope="col">Text</th><th scope="col">Answer</th></tr></thead><tbody><tr><td>1</td><td>"Translate this public press release into French"</td><td><span class="lvl lvl-public">PUBLIC</span></td></tr><tr><td>2</td><td>"Draft a reply to our supplier about next week's delivery"</td><td><span class="lvl lvl-internal">INTERNAL</span> (business information, no personal data)</td></tr><tr><td>3</td><td>"Summarize this email thread with the customer, including her phone number"</td><td><span class="lvl lvl-confidential">CONFIDENTIAL</span> (personal data), so redact or use an approved destination</td></tr><tr><td>4</td><td>"Why does this connection string fail? <code>postgres://admin:s3cret@db...</code>"</td><td><span class="lvl lvl-restricted">RESTRICTED</span> (a live credential). Remove it first</td></tr><tr><td>5</td><td>"Group these 40 patient notes by symptom"</td><td><span class="lvl lvl-restricted">RESTRICTED</span> (health records). Self-hosted or reviewed and contracted only</td></tr><tr><td>6</td><td>"Write SQL to find late claims. Columns: claim_id, member_id, paid_date"</td><td><span class="lvl lvl-public">PUBLIC</span> or <span class="lvl lvl-internal">INTERNAL</span> (a schema, no rows). Send no real rows</td></tr></tbody></table></div>
+</article>
+<nav class="pager" aria-label="Chapter navigation"><a class="prev" href="04-security-controls.html">&larr; Security controls</a><a class="next" href="06-limitations.html">Limitations &rarr;</a></nav>
+</main>
+</div>
+<footer class="foot">General guidance only. For more resources on using LLMs (AI) responsibly, see the <a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener">NIST AI Risk Management Framework</a> and the <a href="https://genai.owasp.org/llm-top-10/" rel="noopener">OWASP Top 10 for LLM Applications</a>.</footer>
+<script src="assets/search_index.js?v=b13083d5"></script>
+<script src="assets/book.js?v=b13083d5"></script>
+</body>
+</html>

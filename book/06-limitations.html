@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Limitations | Responsible Use of Large Language Models (LLM)</title>
+<link rel="stylesheet" href="assets/style.css?v=b13083d5">
+<script>(function(){var r=document.documentElement,p={};
+try{var q=new URLSearchParams(location.search);if(q.get('theme'))p.theme=q.get('theme');if(q.get('fs'))p.scale=parseFloat(q.get('fs'));}catch(e){}
+if(!p.theme&&!p.scale){try{p=JSON.parse(localStorage.getItem('book-prefs')||'{}');}catch(e){}}
+if(!p.theme&&!p.scale){var m=/book-prefs=([^;]*)/.exec(window.name);if(m){try{p=JSON.parse(m[1]);}catch(e){}}}
+if(p.theme!=='dark'&&p.theme!=='light')delete p.theme;if(!(p.scale>=0.8&&p.scale<=1.6))delete p.scale;
+window.__bookPrefs=p;
+var t=p.theme||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+r.setAttribute('data-theme',t);if(p.scale)r.style.setProperty('--scale',p.scale);})();</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to main content</a>
+<header class="topbar">
+  <button id="toggle-side" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="Contents"><span aria-hidden="true">&#9776;</span></button>
+  <a class="brand" href="index.html">Responsible Use of Large Language Models (LLM)</a>
+  <div class="searchbox" role="search">
+    <input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+    <div id="search-status" class="sr-only" role="status" aria-live="polite"></div>
+  </div>
+  <span class="tools">
+    <button id="font-down" type="button" aria-label="A-, smaller text" title="Smaller text">A-</button>
+    <button id="font-up" type="button" aria-label="A+, larger text" title="Larger text">A+</button>
+    <button id="theme" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><span aria-hidden="true">&#9680;</span></button>
+  </span>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+<ul class="toc">
+<li class=""><a href="index.html">Title page</a></li>
+<li class="chapter"><a href="01-introduction.html"><b>1</b> Introduction</a>
+</li>
+<li class="chapter"><a href="02-classify-your-data.html"><b>2</b> Classify your data first</a>
+</li>
+<li class="chapter"><a href="03-governance.html"><b>3</b> Governance</a>
+</li>
+<li class="chapter"><a href="04-security-controls.html"><b>4</b> Security controls</a>
+</li>
+<li class="chapter"><a href="05-examples.html"><b>5</b> Examples</a>
+</li>
+<li class="chapter active"><a href="06-limitations.html" aria-current="page"><b>6</b> Limitations</a>
+<ul><li class="lvl2"><a href="#limits-of-this-guide"><span class="secnum">6.1</span> Limits of this guide</a></li><li class="lvl2"><a href="#limits-of-the-controls"><span class="secnum">6.2</span> Limits of the controls</a></li></ul>
+</li>
+<li class="chapter"><a href="07-reference-sheets.html"><b>7</b> Reference sheets</a>
+</li>
+<li class="chapter"><a href="08-further-reading.html"><b>8</b> Further reading</a>
+</li>
+</ul>
+</nav>
+<main class="content" id="content" tabindex="-1">
+<article>
+<h1 id="limitations"><span class="secnum">6</span> Limitations</h1>
+<p>No guide and no control removes risk. This chapter says plainly what this guide does not cover and where the controls it recommends can fail, so you can plan around the gaps instead of being surprised by them.</p>
+<h2 id="limits-of-this-guide"><span class="secnum">6.1</span> Limits of this guide<a class="anchor" href="#limits-of-this-guide" aria-label="Link to section: Limits of this guide">#</a></h2>
+<ul><li>It is not legal advice. The regulation map in <a href="03-governance.html">chapter 3</a> is orientation, and rules vary by place and change over time.</li><li>Vendor terms were not looked up, and no provider was tested. Retention, training and region options differ by provider, plan and date, so check the current contract.</li><li>The real-world patterns in <a href="01-introduction.html">chapter 1</a> come from general public reporting and were not re-checked against primary sources.</li><li>It focuses on text prompts. Images, audio, files and screen sharing add their own risks.</li></ul>
+<h2 id="limits-of-the-controls"><span class="secnum">6.2</span> Limits of the controls<a class="anchor" href="#limits-of-the-controls" aria-label="Link to section: Limits of the controls">#</a></h2>
+<ul><li><strong>Redaction is not de-identification.</strong> Placeholders hide the obvious fields, and rare combinations of facts can still point to one person.</li><li><strong>Scanners miss things.</strong> They find patterns, not meaning, so bare names and unusual formats slip through while look-alike text such as order numbers can be flagged by mistake. Use scanning as a safety net, not the gate.</li><li><strong>Rules without enforcement are advice.</strong> Pair rules with approved tools that are easy to use, or people will work around them under deadline pressure.</li><li><strong>Prompt injection is not solved.</strong> Good design limits the damage. Prompts that say "ignore hidden instructions" reduce the risk and do not remove it.</li><li><strong>Human review has limits.</strong> Reviewers tire and tend to trust fluent text. Keep review lists short, sample for quality, and make it easy to say "I am not sure".</li><li><strong>Logs can leak too.</strong> Request logs and tool-call logs may hold data, so classify and protect them.</li><li><strong>Self-hosting moves the work to you.</strong> Data stays in your network, and you add patching, access control and monitoring.</li></ul>
+</article>
+<nav class="pager" aria-label="Chapter navigation"><a class="prev" href="05-examples.html">&larr; Examples</a><a class="next" href="07-reference-sheets.html">Reference sheets &rarr;</a></nav>
+</main>
+</div>
+<footer class="foot">General guidance only. For more resources on using LLMs (AI) responsibly, see the <a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener">NIST AI Risk Management Framework</a> and the <a href="https://genai.owasp.org/llm-top-10/" rel="noopener">OWASP Top 10 for LLM Applications</a>.</footer>
+<script src="assets/search_index.js?v=b13083d5"></script>
+<script src="assets/book.js?v=b13083d5"></script>
+</body>
+</html>

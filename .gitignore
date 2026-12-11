@@ -1,0 +1,6 @@
+# Python caches
+__pycache__/
+*.pyc
+
+# Local working notes, not for publishing
+MEMORY_BANK.md

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Title page | Responsible Use of Large Language Models (LLM)</title>
+<link rel="stylesheet" href="assets/style.css?v=b13083d5">
+<script>(function(){var r=document.documentElement,p={};
+try{var q=new URLSearchParams(location.search);if(q.get('theme'))p.theme=q.get('theme');if(q.get('fs'))p.scale=parseFloat(q.get('fs'));}catch(e){}
+if(!p.theme&&!p.scale){try{p=JSON.parse(localStorage.getItem('book-prefs')||'{}');}catch(e){}}
+if(!p.theme&&!p.scale){var m=/book-prefs=([^;]*)/.exec(window.name);if(m){try{p=JSON.parse(m[1]);}catch(e){}}}
+if(p.theme!=='dark'&&p.theme!=='light')delete p.theme;if(!(p.scale>=0.8&&p.scale<=1.6))delete p.scale;
+window.__bookPrefs=p;
+var t=p.theme||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+r.setAttribute('data-theme',t);if(p.scale)r.style.setProperty('--scale',p.scale);})();</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to main content</a>
+<header class="topbar">
+  <button id="toggle-side" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="Contents"><span aria-hidden="true">&#9776;</span></button>
+  <a class="brand" href="index.html">Responsible Use of Large Language Models (LLM)</a>
+  <div class="searchbox" role="search">
+    <input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+    <div id="search-status" class="sr-only" role="status" aria-live="polite"></div>
+  </div>
+  <span class="tools">
+    <button id="font-down" type="button" aria-label="A-, smaller text" title="Smaller text">A-</button>
+    <button id="font-up" type="button" aria-label="A+, larger text" title="Larger text">A+</button>
+    <button id="theme" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><span aria-hidden="true">&#9680;</span></button>
+  </span>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+<ul class="toc">
+<li class="active"><a href="index.html" aria-current="page">Title page</a></li>
+<li class="chapter"><a href="01-introduction.html"><b>1</b> Introduction</a>
+</li>
+<li class="chapter"><a href="02-classify-your-data.html"><b>2</b> Classify your data first</a>
+</li>
+<li class="chapter"><a href="03-governance.html"><b>3</b> Governance</a>
+</li>
+<li class="chapter"><a href="04-security-controls.html"><b>4</b> Security controls</a>
+</li>
+<li class="chapter"><a href="05-examples.html"><b>5</b> Examples</a>
+</li>
+<li class="chapter"><a href="06-limitations.html"><b>6</b> Limitations</a>
+</li>
+<li class="chapter"><a href="07-reference-sheets.html"><b>7</b> Reference sheets</a>
+</li>
+<li class="chapter"><a href="08-further-reading.html"><b>8</b> Further reading</a>
+</li>
+</ul>
+</nav>
+<main class="content" id="content" tabindex="-1">
+<article>
+<section class="titlepage">
+<p class="kicker">For people new to LLMs, and for the users, managers, security leads and developers who work with them</p>
+<h1 class="booktitle">Responsible Use of Large Language Models (LLM)</h1>
+<p class="subtitle">A guide to data security and governance</p>
+<p><a class="button" href="01-introduction.html">Start reading</a></p>
+<ol class="bigtoc"><li><a href="01-introduction.html"><span class="n">1</span><span><b>Introduction: why responsible use of Large Language Models (LLM) matters</b><small>Why responsible use matters, what happens to your data, and five rules that cover most of the risk.</small></span></a></li><li><a href="02-classify-your-data.html"><span class="n">2</span><span><b>Classify your data first</b><small>Four data levels, a quick decision test and how to send less.</small></span></a></li><li><a href="03-governance.html"><span class="n">3</span><span><b>Governance: rules, owners and evidence</b><small>Roles, seven policy rules, a vendor checklist and the records to keep.</small></span></a></li><li><a href="04-security-controls.html"><span class="n">4</span><span><b>Security controls: stopping leaks, tricks and misuse</b><small>Layered defense, a gateway pattern, prompt injection and incident response.</small></span></a></li><li><a href="05-examples.html"><span class="n">5</span><span><b>Examples</b><small>Avoid, good and better ways to handle common tasks, three scenarios and practice questions.</small></span></a></li><li><a href="06-limitations.html"><span class="n">6</span><span><b>Limitations</b><small>What this guide does not cover and where the controls can fail.</small></span></a></li><li><a href="07-reference-sheets.html"><span class="n">7</span><span><b>Reference sheets</b><small>The key points on one page each, for users, managers, leads and developers.</small></span></a></li><li><a href="08-further-reading.html"><span class="n">8</span><span><b>Further reading</b><small>Standards and frameworks to read next.</small></span></a></li></ol>
+</section>
+</article>
+<nav class="pager" aria-label="Chapter navigation"><span></span><a class="next" href="01-introduction.html">Introduction &rarr;</a></nav>
+</main>
+</div>
+<footer class="foot">General guidance only. For more resources on using LLMs (AI) responsibly, see the <a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener">NIST AI Risk Management Framework</a> and the <a href="https://genai.owasp.org/llm-top-10/" rel="noopener">OWASP Top 10 for LLM Applications</a>.</footer>
+<script src="assets/search_index.js?v=b13083d5"></script>
+<script src="assets/book.js?v=b13083d5"></script>
+</body>
+</html>
